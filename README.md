@@ -18,6 +18,40 @@ npm run dev
 
 浏览器打开 [http://127.0.0.1:43123](http://127.0.0.1:43123)。
 
+## 本机目录和云端同步
+
+云端仓库是 [https://github.com/crhcss/shizi-leyuan](https://github.com/crhcss/shizi-leyuan)。  
+本机克隆目录是 `D:\03_work\github\shizi-leyuan`。两端都以这个 GitHub 仓库为准：云端改完要推上去，本机再拉取；本机改完要提交并推送，云端再拉取。
+
+若本机还没有这份代码：
+
+```bat
+git clone https://github.com/crhcss/shizi-leyuan.git D:\03_work\github\shizi-leyuan
+```
+
+之后在本机目录双击 `sync.bat`，或执行：
+
+```bat
+cd /d D:\03_work\github\shizi-leyuan
+git pull --ff-only
+```
+
+本机改完后：
+
+```bat
+git add .
+git commit -m "说明这次改了什么"
+git push origin HEAD
+```
+
+`sync.bat` 只在工作区干净时快进合并，避免覆盖未提交的本机改动。
+
+## Windows 本机双击启动
+
+在项目根目录双击 `start.bat`。脚本会检查 Node.js（需要 22 或更新版本），工作区干净时先从云端快进拉取，没有安装依赖时先执行 `npm install`，然后用 `npm run dev` 启动开发服务器，并在就绪后自动打开 [http://127.0.0.1:43123](http://127.0.0.1:43123)。脚本按自身所在目录定位项目，因此放在 `D:\03_work\github\shizi-leyuan` 即可。
+
+启动失败时，窗口会停住并用中文说明原因，例如没有找到 Node.js、版本太低、依赖安装失败、43123 端口被其他程序占用。使用期间不要关闭这个窗口，关闭窗口服务就会停止。
+
 检查课文数据和构建：
 
 ```bash
