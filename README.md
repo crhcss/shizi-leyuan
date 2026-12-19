@@ -52,6 +52,14 @@ git push origin HEAD
 
 启动失败时，窗口会停住并用中文说明原因，例如没有找到 Node.js、版本太低、依赖安装失败、43123 端口被其他程序占用。使用期间不要关闭这个窗口，关闭窗口服务就会停止。
 
+动态视频工作台还需要本机合成环境：
+
+- FFmpeg 和 ffprobe，放在系统 PATH，或由脚本下载到 `tools\ffmpeg\bin`
+- 中文朗读模型 `models\matcha-icefall-zh-baker\model-steps-3.onnx`
+- 声码器 `models\vocos.onnx`
+
+`start.bat` 只负责启动网站，缺少这些文件时也会继续启动。需要本机合成时，再双击 `setup-local.bat`。它会下载便携版 FFmpeg 和 sherpa-onnx 的中文朗读模型，并把声码器保存成 `models\vocos.onnx`。模型和 FFmpeg 不进 Git，只留在本机。
+
 检查课文数据和构建：
 
 ```bash

@@ -23,6 +23,7 @@
 | --- | --- | --- |
 | 启动开发服务器 | `npm run dev` | http://127.0.0.1:43123 |
 | Windows 本机启动 | 双击 `start.bat` | 检查 Node、必要时安装依赖、启动开发服务器 |
+| 准备本机合成环境 | 双击 `setup-local.bat` | 下载 FFmpeg 和中文朗读模型 |
 | 与云端同步 | 双击 `sync.bat` | 工作区干净时从 GitHub 快进拉取 |
 | 构建生产包 | `npm run build` | 先检查课文，再类型检查和打包 |
 | 预览生产包 | `npm run preview` | http://127.0.0.1:43124/shizi-leyuan/ |
@@ -79,6 +80,7 @@
 - `public/videos/lesson-1.mp4` 到 `lesson-4.mp4`：换成真视频时使用的文件名。
 - `README.md`：安装、运行，以及替换视频和图片的步骤。
 - `start.bat`：Windows 本机双击启动。
+- `setup-local.bat`：下载 FFmpeg、ffprobe 和 `models` 里的中文朗读模型。
 - `sync.bat`：本机目录 `D:\03_work\github\shizi-leyuan` 与 GitHub 仓库同步。
 
 ## 禁止事项
