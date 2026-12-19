@@ -1,12 +1,15 @@
 # AGENTS.md — 识字乐园
 
-> AI 助手项目上下文文件，每次会话自动加载。
+> AI 助手项目上下文文件，每次会话自动加载。只写从代码里不容易直接看出来的约定。
 
 ## 项目概述
 
 识字乐园是给 5–7 岁孩子（幼小衔接）自己操作的识字网站，家长陪在旁边。  
 闭环只有：选课、看识字动画、做认字练习、得到鼓励和印章。  
 这一期只做识字。英语、数学、古诗可以显示「即将推出」，但不能进入。
+
+云端仓库是 https://github.com/crhcss/shizi-leyuan ，默认分支 `main`。  
+本机克隆目录是 `D:\03_work\github\shizi-leyuan`。两端都以 GitHub 为准：先推送，再拉取。
 
 ## 技术栈
 
@@ -15,7 +18,7 @@
 - 数据库/后端：无。进度只写 `localStorage`
 - 构建工具：Vite
 - 测试框架：`scripts/check-content.mjs`（用 Vite 加载课文并断言）
-- 部署环境：GitHub Pages，https://crhcss.github.io/shizi-leyuan/ 。`npm run build` 产出 `dist/`，Vite base 为 `/shizi-leyuan/`
+- 部署环境：GitHub Pages，https://crhcss.github.io/shizi-leyuan/ 。推送到 `main` 后由 `.github/workflows/pages.yml` 发布。`npm run build` 产出 `dist/`，Vite base 为 `/shizi-leyuan/`
 
 ## 常用命令
 
@@ -23,12 +26,14 @@
 | --- | --- | --- |
 | 启动开发服务器 | `npm run dev` | http://127.0.0.1:43123 |
 | Windows 本机启动 | 双击 `start.bat` | 检查 Node、必要时安装依赖、启动开发服务器 |
-| 准备本机合成环境 | 双击 `setup-local.bat` | 下载 FFmpeg 和中文朗读模型 |
+| 准备本机合成环境 | 双击 `setup-local.bat` | 下载 FFmpeg 和中文朗读模型。网站启动不依赖这一步 |
 | 与云端同步 | 双击 `sync.bat` | 工作区干净时从 GitHub 快进拉取 |
 | 构建生产包 | `npm run build` | 先检查课文，再类型检查和打包 |
 | 预览生产包 | `npm run preview` | http://127.0.0.1:43124/shizi-leyuan/ |
 | 运行测试 | `npm run check` | 20 字、练习、路由、进度解析 |
 | 代码检查 | `npm run lint` | oxlint |
+
+`start.bat` 只负责把网站跑起来。缺少 FFmpeg、`models\matcha-icefall-zh-baker\model-steps-3.onnx` 或 `models\vocos.onnx` 时，仍然继续启动。这些文件不进 Git。
 
 ## 项目结构
 
@@ -39,6 +44,7 @@
 - `public/pictures/`：20 张原创 SVG，看字选图和动画共用。
 - `public/videos/`：自备 mp4 放这里。默认不放视频文件。
 - `public/fonts/`：子集后的 Noto Sans SC 和 OFL 许可证。
+- `start.bat` / `sync.bat` / `setup-local.bat`：Windows 本机启动、同步和可选合成环境。使用 CRLF。
 
 ## 开发约定
 
@@ -57,6 +63,7 @@
 ### 重要模式
 
 - 路由是 hash：`#/lesson/1`、`#/lesson/1/practice`、`#/lesson/1/done`、`#/parent`。静态托管不用改写 URL。
+- 开发服务器端口固定 43123，预览端口固定 43124，都被 `strictPort` 锁住。
 - 视频 `mode: "animation"` 走内置动画。`mode: "file"` 才使用 `<video>`。文件失败要退回动画。
 - 看动画不是做练习的前置条件。练习按钮一直在。
 - 答错留在原题，可以再点。答对后点「下一个」，在这次点击里朗读下一题。
@@ -78,10 +85,10 @@
 - `src/content/lessons.ts`：替换课文、视频、图片的入口。
 - `public/pictures/*.svg`：每个字一张原创图。
 - `public/videos/lesson-1.mp4` 到 `lesson-4.mp4`：换成真视频时使用的文件名。
-- `README.md`：安装、运行，以及替换视频和图片的步骤。
-- `start.bat`：Windows 本机双击启动。
+- `README.md`：安装、运行、本机同步，以及替换视频和图片的步骤。
+- `start.bat`：Windows 本机双击启动网站。
+- `sync.bat`：本机目录与 GitHub 仓库同步。有未提交改动时不拉取。
 - `setup-local.bat`：下载 FFmpeg、ffprobe 和 `models` 里的中文朗读模型。
-- `sync.bat`：本机目录 `D:\03_work\github\shizi-leyuan` 与 GitHub 仓库同步。
 
 ## 禁止事项
 
@@ -90,6 +97,7 @@
 - 不要把视频地址或汉字写死在各个组件里。
 - 不要使用没版权的视频、教材扫描件或网上抓取的插图。
 - 不要依赖悬停才看得到的按钮。
+- 不要让 `start.bat` 因为缺少 FFmpeg 或朗读模型而拒绝启动网站。
 
 ## 验收时要走的路径
 
@@ -99,9 +107,17 @@
 4. 点「英语 / 数学 / 古诗」，地址不能变成一课。
 5. 用窄屏（约 768 宽）和桌面宽屏各看一次。
 6. 点喇叭，确认会调用中文朗读；听音题答错两次或点「拼音」后能看到拼音。
+7. Windows 本机双击 `start.bat`，确认能打开 http://127.0.0.1:43123 。
 
 ## 替换内容时不要漏
 
 - 换视频只改 `video.mode` 和 `public/videos` 里的 mp4，不要改播放器组件。
 - 换图片保持一个字一张图，动画和看字选图读同一个 `image`。
 - 增减汉字后跑 `npm run check`。少于 20 个常用字、或即将推出变成可进入的课，检查会失败。
+
+## 本机和云端同步
+
+1. 云端改完后推到 GitHub。
+2. 本机在 `D:\03_work\github\shizi-leyuan` 运行 `sync.bat`，或 `git pull --ff-only`。
+3. 本机改完后提交并 `git push origin HEAD`。
+4. 工作区有未提交改动时，不要强行覆盖。
